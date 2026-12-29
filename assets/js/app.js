@@ -92,58 +92,108 @@
     }, {passive:true});
   }
   function initHero() {
-    const root = $('#top'), scenes = $$('.scene'), pages = $$('.pages button[aria-pressed]');
-    const captions = ['南京大学 · 鼓楼校区', '南京大学 · 信息管理学院', '人机交互实验室 · VR 体验'];
-    const play = $('#playToggle'), title = $('#sceneTitle');
-    let index = 0, paused = reduceMotion, visible = false, timer;
-    function schedule() {
-      clearTimeout(timer);
+    const root = $('#top'), stage = $('.scenes', root), slides = $$('.scene', stage);
+    const play = $('#playToggle'), pages = $('.pages', root);
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const duration = 9000;
+    let index = 0, paused = motion.matches, visible = false, overLink = false;
+    let clock, zoom;
+    const dots = slides.map((slide, i) => {
+      const button = document.createElement('button');
+      button.setAttribute('aria-label', '第 ' + (i + 1) + ' 张，' + $('.hero-title', slide).textContent);
+      button.setAttribute('aria-pressed', String(i === 0));
+      button.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" opacity=".55"/><circle cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="100"/></svg>';
+      button.onclick = () => show(i);
+      pages.appendChild(button);
+      return button;
+    });
+
+    // The progress ring is the playback clock, including when a slide is paused.
+    function sync() {
+      const running = !paused && !overLink && visible && !document.hidden && !document.body.classList.contains('locked') && !header.classList.contains('nav-open');
       play.classList.toggle('paused', paused);
       play.setAttribute('aria-label', paused ? '播放轮播' : '暂停轮播');
-      if (!paused && visible && !document.hidden && !document.body.classList.contains('locked')) {
-        timer = setTimeout(() => show(index + 1, false), 8500);
+      stage.setAttribute('aria-live', paused ? 'polite' : 'off');
+      if (running) clock.play(); else clock.pause();
+      if (zoom) {
+        if (running) zoom.play(); else zoom.pause();
       }
     }
-    function show(n, manual = true) {
-      index = (n + scenes.length) % scenes.length;
-      if (manual) paused = true;
-      scenes.forEach((s,i) => {
-        s.classList.toggle('current', i === index);
-        pages[i].setAttribute('aria-pressed', String(i === index));
-      });
-      title.textContent = captions[index];
-      schedule();
+    function start() {
+      const meter = $('circle:last-child', dots[index]);
+      clock = meter.animate([{strokeDashoffset:'100'}, {strokeDashoffset:'0'}], {duration, fill:'both'});
+      clock.onfinish = () => show(index + 1);
+      if (!motion.matches) {
+        zoom = $('img', slides[index]).animate([{transform:'scale(1)'}, {transform:'scale(1.055)'}], {duration, fill:'both'});
+      }
+      sync();
     }
-    pages.forEach((b,i) => b.onclick = () => show(i));
-    $('.prev',root).onclick = () => show(index-1);
-    $('.next',root).onclick = () => show(index+1);
-    play.onclick = () => { paused = !paused; schedule(); };
+    function show(n) {
+      const next = (n + slides.length) % slides.length;
+      if (next === index) return;
+      const old = slides[index], active = slides[next];
+      const hadFocus = old.contains(document.activeElement);
+      clock.onfinish = null;
+      clock.cancel();
+      if (zoom) {
+        zoom.pause();
+        // Keep the outgoing image still until the new one fully covers it.
+        $('img', old).style.transform = getComputedStyle($('img', old)).transform;
+        zoom.cancel();
+        zoom = null;
+      }
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('leaving', i === index);
+        slide.classList.toggle('current', i === next);
+        slide.classList.toggle('switching', i === next);
+        slide.inert = i !== next;
+        slide.setAttribute('aria-hidden', String(i !== next));
+        dots[i].setAttribute('aria-pressed', String(i === next));
+      });
+      index = next;
+      $('img', active).style.transform = '';
+      start();
+      if (hadFocus) $('a', active).focus({preventScroll:true});
+    }
+    $('.scene-prev',root).onclick = () => show(index-1);
+    $('.scene-next',root).onclick = () => show(index+1);
+    play.onclick = () => { paused = !paused; sync(); };
     root.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault(); show(index + (e.key === 'ArrowRight' ? 1 : -1));
+        e.preventDefault();
+        paused = true;
+        show(index + (e.key === 'ArrowRight' ? 1 : -1));
       }
     });
     root.addEventListener('focusin', e => {
-      if (e.target !== play && e.target.matches(':focus-visible')) { paused = true; schedule(); }
+      if (e.target !== root && e.target !== play && e.target.matches(':focus-visible')) { paused = true; sync(); }
+    });
+    $$('.hero-actions a', root).forEach(link => {
+      link.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') { overLink = true; sync(); }
+      });
+      link.addEventListener('pointerleave', () => {
+        if (overLink) { overLink = false; sync(); }
+      });
     });
     enableSwipe(root, d => show(index+d));
-    document.addEventListener('visibilitychange', schedule);
-    new MutationObserver(schedule).observe(document.body,{attributeFilter:['class']});
-    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); },{threshold:.2}).observe(root);
-    schedule();
-    // Data curves follow the pointer slightly, with no running canvas loop.
-    const traces = $('#traces');
-    let curves = '';
-    for(let i=0; i<23; i++) {
-      curves += '<path d="M-100 '+(25+5*i)+' C225 '+(72+9*i)+' 383 '+(248-5*i)+' 689 '+(170+2*i)+' S1100 '+(54+i*12)+' 1540 '+(222-8*i)+'"/>';
-    }
-    traces.innerHTML = curves;
-    if (!reduceMotion && matchMedia('(hover:hover)').matches) {
-      root.addEventListener('pointermove', e => {
-        traces.style.transform = 'translateY('+ ((e.clientY - root.getBoundingClientRect().top)/root.clientHeight-.5)*26 +'px)';
-      });
-      root.addEventListener('pointerleave', () => traces.style.transform = '');
-    }
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        paused = true;
+        if (zoom) zoom.cancel();
+        zoom = null;
+        sync();
+      }
+    });
+    document.addEventListener('visibilitychange', sync);
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body, {attributeFilter:['class']});
+    observer.observe(header, {attributeFilter:['class']});
+    new IntersectionObserver(entries => {
+      visible = entries[0].intersectionRatio >= .2;
+      sync();
+    }, {threshold:.2}).observe(root);
+    start();
   }
 
   const newsItems = D.articles.slice().sort((a,b) => b.date.localeCompare(a.date));

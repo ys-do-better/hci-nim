@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#63065f">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/logo.webp">
-<link rel="stylesheet" href="assets/css/style.css?v=20261229-2">
+<link rel="stylesheet" href="assets/css/style.css?v=20261229-3">
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -57,34 +57,56 @@
 </header>
 <main>
 <section class="hero" id="top" tabindex="-1" aria-label="课题组风貌" aria-roledescription="轮播">
-  <div class="scenes" aria-hidden="true">
-    <img class="scene current" src="assets/img/nju-campus.jpg" width="1920" height="572" fetchpriority="high" alt="">
-    <img class="scene school" src="assets/img/school.webp" width="1920" height="500" alt="">
-    <img class="scene vr" src="assets/img/course-vr.webp" width="830" height="622" alt="">
-  </div>
-  <svg id="traces" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <p class="hero-byline">柯青教授团队 <span>HCI @ NIM</span></p>
-      <h1>人机交互课题组</h1>
-      <p class="hero-en" lang="en">Human–Computer Interaction Research Group</p>
-      <div class="hero-actions">
-        <a href="#research">探索研究<svg><use href="#arrow"/></svg></a>
-        <a href="#gallery">学生作品<svg><use href="#arrow"/></svg></a>
+  <div class="scenes" aria-live="off">
+    <div class="scene campus current" role="group" aria-roledescription="幻灯片" aria-label="1 / 3">
+      <img src="assets/img/nju-xianlin.webp" width="2400" height="1800" fetchpriority="high" alt="南京大学仙林校区杜厦图书馆">
+      <div class="container hero-copy">
+        <p class="hero-byline">柯青教授团队 <span lang="en">HCI @ NIM</span></p>
+        <h1 class="hero-title">人机交互课题组</h1>
+        <p class="hero-intro">我们研究人如何理解和使用智能技术，<span>关注用户体验、交互式可视分析与多模态智能仿真。</span></p>
+        <div class="hero-actions">
+          <a href="#research">探索研究<svg><use href="#arrow"/></svg></a>
+          <a href="#gallery">学生作品<svg><use href="#arrow"/></svg></a>
+        </div>
       </div>
+      <span class="scene-location">南京大学 · 仙林校区</span>
     </div>
-    <div class="hero-bar">
-      <div class="pages" aria-label="选择展示图片">
-        <button aria-label="第 1 张，南京大学" aria-pressed="true">01</button>
-        <button aria-label="第 2 张，信息管理学院" aria-pressed="false">02</button>
-        <button aria-label="第 3 张，人机交互实验室" aria-pressed="false">03</button>
-        <button id="playToggle" aria-label="暂停轮播"><span></span></button>
+    <div class="scene school" role="group" aria-roledescription="幻灯片" aria-label="2 / 3" inert aria-hidden="true">
+      <img src="assets/img/school.webp" width="1920" height="500" alt="">
+      <div class="container hero-copy">
+        <p class="hero-byline">研究专题 <span lang="en">Research</span></p>
+        <h2 class="hero-title">虚假信息如何传播</h2>
+        <p class="hero-intro">社交机器人怎样影响人们的情绪？<span>我们分析微博互动记录，追踪虚假信息在人与机器人之间的传播。</span></p>
+        <div class="hero-actions">
+          <a href="#paper">代表论文<svg><use href="#arrow"/></svg></a>
+          <a href="#outputs">更多成果<svg><use href="#arrow"/></svg></a>
+        </div>
       </div>
-      <div class="scene-controls">
-        <span id="sceneTitle">南京大学 · 鼓楼校区</span>
-        <button class="prev" aria-label="上一张风貌照片"><svg><use href="#arrow"/></svg></button>
-        <button class="next" aria-label="下一张风貌照片"><svg><use href="#arrow"/></svg></button>
+      <span class="scene-location">南京大学 · 信息管理学院</span>
+    </div>
+    <div class="scene vr" role="group" aria-roledescription="幻灯片" aria-label="3 / 3" inert aria-hidden="true">
+      <img src="assets/img/course-vr.webp" width="830" height="622" alt="">
+      <div class="container hero-copy">
+        <p class="hero-byline">本科生课程 <span lang="en">Teaching</span></p>
+        <h2 class="hero-title">人智交互与用户体验</h2>
+        <p class="hero-intro">戴上头显体验虚拟现实，用 Unity 搭建交互场景。<span>在实验室里，学生还能动手设计自己的 AI 智能体。</span></p>
+        <div class="hero-actions">
+          <a href="#teaching">课程教学<svg><use href="#arrow"/></svg></a>
+          <a href="#lab">走进实验室<svg><use href="#arrow"/></svg></a>
+        </div>
       </div>
+      <span class="scene-location">人机交互实验室 · VR 体验</span>
+    </div>
+  </div>
+  <div class="container hero-bar">
+    <a href="#news" class="scroll-down" aria-label="向下浏览最新动态">
+      <svg viewBox="0 0 28 32" aria-hidden="true"><path d="M4 9l10 9 10-9"/><path opacity=".6" d="M4 17l10 9 10-9"/></svg>
+    </a>
+    <div class="scene-controls" role="group" aria-label="轮播控制">
+      <button class="scene-prev" aria-label="上一张"><svg><path d="m15 4-8 8 8 8"/></svg></button>
+      <div class="pages" role="group" aria-label="选择幻灯片"></div>
+      <button class="scene-next" aria-label="下一张"><svg><path d="m7 4 8 8-8 8"/></svg></button>
+      <button id="playToggle" aria-label="暂停轮播"><span></span></button>
     </div>
   </div>
 </section>
@@ -218,7 +240,7 @@
       <div class="footer-brand"><img src="assets/img/logo.webp" alt="HCI @ NIM 吉祥物" width="56" height="56" loading="lazy"><div>HCI @ NIM · 柯青教授人机交互课题组<p>南京大学信息管理学院人机交互实验室</p></div></div>
       <div class="footer-links"><a href="https://www.nju.edu.cn/" target="_blank" rel="noopener">南京大学</a><a href="https://im.nju.edu.cn/" target="_blank" rel="noopener">信息管理学院</a><a href="#archive">推文档案</a><a href="#top" class="mobile-nav">回到顶部</a></div>
     </div>
-    <p class="footer-note">课题组资料来自微信公众号「HCIatNIM」。校名标识与校园图片来自南京大学、信息管理学院官网。</p>
+    <p class="footer-note">课题组资料来自微信公众号「HCIatNIM」。校名标识与校园图片来自南京大学及各院系官网。<a href="https://nh.nju.edu.cn/xysh/xyfg/xlxq.htm" target="_blank" rel="noopener">仙林校区杜厦图书馆</a>摄影 © @LittleZoen。</p>
     <p class="footer-note">© 2026 HCI @ NIM　更新于 <span id="footUpdated"></span>　追光，成为光</p>
   </div>
 </footer>
@@ -249,6 +271,6 @@
   <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="下一张">›</button>
 </div>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=20261229-3"></script>
 </body>
 </html>
