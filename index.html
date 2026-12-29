@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>柯青教授人机交互课题组 · HCI @ NIM | 南京大学信息管理学院</title>
+<meta name="description" content="南京大学信息管理学院柯青教授人机交互课题组（HCI @ NIM），研究人机交互行为与用户体验、交互式可视分析和多模态智能仿真。浏览研究成果、课程、学生作品与实验室开放活动。">
+<meta property="og:title" content="人机交互课题组 · 南京大学信息管理学院">
+<meta property="og:description" content="智能心，人文情。追光，成为光。">
+<meta name="theme-color" content="#63065f">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/logo.webp">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+  <symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+<a class="skip" href="#news">跳至课题组动态</a>
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="南京大学信息管理学院人机交互课题组首页">
+      <img src="assets/img/nju.png" alt="南京大学" width="254" height="79">
+      <span>信息管理学院<small lang="en">School of Information Management</small></span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#top" data-spy="top">首页</a>
+      <div class="nav-group">
+        <a href="#about" data-spy="about">课题组概况</a>
+        <div class="submenu">
+          <a href="#news">最新动态</a><a href="#about">课题组简介</a><a href="#directions">研究方向</a><a href="#archive" data-spy="archive">推文档案</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="#research" data-spy="research">科学研究</a>
+        <div class="submenu">
+          <a href="#projects">在研项目</a><a href="#paper">代表性论文</a><a href="#outputs">论文与会议成果</a><a href="#conferences">学术会议</a>
+        </div>
+      </div>
+      <a href="#teaching" data-spy="teaching">课程教学</a>
+      <a href="#gallery" data-spy="gallery">作品展厅</a>
+      <a href="#lab" data-spy="lab">实验室</a>
+      <a href="#team" data-spy="team">团队风采</a>
+      <a href="#join" data-spy="join">加入我们</a>
+      <a class="mobile-nav" href="#news">最新动态</a>
+      <a class="mobile-nav" href="#archive">推文档案</a>
+    </nav>
+    <div class="header-actions">
+      <button id="openSearch" aria-label="站内搜索" aria-haspopup="dialog"><svg><use href="#searchIcon"/></svg></button>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false" aria-controls="primaryNav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</header>
+<main>
+<section class="hero" id="top" tabindex="-1" aria-label="课题组风貌" aria-roledescription="轮播">
+  <div class="scenes" aria-hidden="true">
+    <img class="scene current" src="assets/img/nju-campus.jpg" width="1920" height="572" fetchpriority="high" alt="">
+    <img class="scene school" src="assets/img/school.webp" width="1920" height="500" alt="">
+    <img class="scene vr" src="assets/img/course-vr.webp" width="830" height="622" alt="">
+  </div>
+  <svg id="traces" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-byline">柯青教授团队 <span>HCI @ NIM</span></p>
+      <h1>人机交互课题组</h1>
+      <p class="hero-en" lang="en">Human–Computer Interaction Research Group</p>
+      <div class="hero-actions">
+        <a href="#research">探索研究<svg><use href="#arrow"/></svg></a>
+        <a href="#gallery">学生作品<svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-bar">
+      <div class="pages" aria-label="选择展示图片">
+        <button aria-label="第 1 张，南京大学" aria-pressed="true">01</button>
+        <button aria-label="第 2 张，信息管理学院" aria-pressed="false">02</button>
+        <button aria-label="第 3 张，人机交互实验室" aria-pressed="false">03</button>
+        <button id="playToggle" aria-label="暂停轮播"><span></span></button>
+      </div>
+      <div class="scene-controls">
+        <span id="sceneTitle">南京大学 · 鼓楼校区</span>
+        <button class="prev" aria-label="上一张风貌照片"><svg><use href="#arrow"/></svg></button>
+        <button class="next" aria-label="下一张风貌照片"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section news" id="news">
+  <div class="container">
+    <div class="section-heading">
+      <h2>最新动态<small lang="en">News</small></h2>
+      <a href="#archive" class="more">全部动态<svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="news-grid">
+      <div class="feature" id="newsFeature"></div>
+      <div class="news-feed">
+        <div class="news-tabs" id="newsTabs" role="group" aria-label="动态分类"></div>
+        <div id="newsList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="section-heading"><h2>课题组概况<small lang="en">About us</small></h2><a href="#team" class="more">认识团队<svg><use href="#arrow"/></svg></a></div>
+    <div class="about-grid">
+      <div class="about-narrative">
+        <h3>智能心，人文情</h3>
+        <p>柯青教授带领的课题组依托南京大学信息管理学院人机交互实验室，研究人如何感知、理解和使用智能技术，关注交互行为与用户体验、交互式可视分析和多模态智能仿真。</p>
+        <div class="pillars" id="pillarsList"></div>
+      </div>
+      <aside class="pi-card">
+        <h3 id="piName">柯青</h3>
+        <p id="piRole"></p><p id="piBio"></p>
+        <details><summary>学术服务与荣誉</summary><ul id="piHonors"></ul></details>
+      </aside>
+    </div>
+    <div class="stats-bar" id="statsBar"></div>
+    <h3 class="sub-head" id="directions">研究方向</h3>
+    <div class="directions-grid" id="directionsGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="container">
+    <div class="section-heading"><h2>科学研究<small lang="en">Research</small></h2><a class="more" href="#outputs">查看论文与会议成果<svg><use href="#arrow"/></svg></a></div>
+    <div class="theme-cloud" id="themeCloud"></div>
+    <h3 class="sub-head" id="projects">在研项目</h3>
+    <div class="projects-grid" id="projectsGrid"></div>
+    <h3 class="sub-head" id="paper">代表性论文</h3>
+    <article class="paper-card" id="paperCard"></article>
+    <h3 class="sub-head" id="outputs">论文与会议成果 <small>发表、录用与投稿状态以原推文为准</small></h3>
+    <div class="filter-chips" id="outputFilter" role="group" aria-label="筛选学术成果"></div>
+    <div class="outputs-list" id="outputsList"></div>
+    <h3 class="sub-head" id="conferences">学术会议 <small>2025 — 2026 年</small></h3>
+    <div class="timeline" id="confTimeline"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="teaching">
+  <div class="container">
+    <div class="section-heading"><h2>课程教学<small lang="en">Teaching</small></h2><a class="more" id="courseLink" target="_blank" rel="noopener">课程纪实<svg><use href="#external"/></svg></a></div>
+    <article id="courseCard"></article>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-heading"><h2>数据可视化作品展<small lang="en">Student projects</small></h2></div>
+    <div class="gallery-toolbar">
+      <div class="filter-chips" id="workThemeFilter" role="group" aria-label="按主题筛选"></div>
+      <div class="filter-chips year-chips" id="workYearFilter" role="group" aria-label="按年份筛选"></div>
+    </div>
+    <p class="gallery-count" id="workCount" role="status"></p>
+    <div class="works-grid" id="worksGrid"></div>
+  </div>
+</section>
+
+<section class="section section-alt" id="lab">
+  <div class="container">
+    <div class="section-heading"><h2>人机交互实验室<small lang="en">HCI Lab</small></h2><a href="#join" class="more">预约参观<svg><use href="#arrow"/></svg></a></div>
+    <div class="devices-grid" id="devicesGrid" data-lb-group></div>
+    <h3 class="sub-head" id="visits">开放活动 <small>2024 — 2026 年共 11 场参访</small></h3>
+    <div class="visit-tabs" id="visitTabs" role="group" aria-label="按年份查看开放活动"></div>
+    <div class="visit-panel" id="visitPanel"></div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-heading"><h2>团队风采<small lang="en">Our people</small></h2></div>
+    <div class="people-grid" id="peopleGrid"></div>
+    <h3 class="sub-head">课题组生活</h3>
+    <div class="life-strip" id="lifeStrip"></div>
+    <div class="culture-grid" id="cultureGrid"></div>
+    <details class="credits"><summary>推文作者与学生作品成员</summary><div class="name-wall" id="nameWall"></div></details>
+  </div>
+</section>
+<section class="quote-band" aria-label="导师寄语">
+  <div class="container quote-inner">
+    <blockquote id="piQuote"></blockquote>
+    <cite>柯青教授 · 导师寄语</cite>
+  </div>
+</section>
+<section class="section" id="join">
+  <div class="container">
+    <div class="section-heading"><h2>加入我们<small lang="en">Join us</small></h2></div>
+    <div class="expect-grid" id="expectGrid"></div>
+    <div class="contact-card">
+      <div class="contact-info">
+        <h3>联系与预约参观</h3>
+        <p>欢迎对人机交互、信息行为、可视分析或 VR / AR 感兴趣的同学和同行来信交流。</p>
+        <p>南京大学信息管理学院 · 人机交互实验室</p>
+        <a id="contactEmail" href="mailto:caoiris999@outlook.com">caoiris999@outlook.com</a>
+      </div>
+      <figure class="contact-qr">
+        <img src="assets/img/wechat-qr.png" alt="课题组微信公众号二维码" width="134" height="134" loading="lazy">
+        <figcaption>微信公众号 HCIatNIM</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="archive">
+  <div class="container">
+    <div class="section-heading"><h2>推文档案<small lang="en">Archive</small></h2><a class="more" href="#news">最新动态<svg><use href="#arrow"/></svg></a></div>
+    <div class="archive-list" id="archiveList"></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand"><img src="assets/img/logo.webp" alt="HCI @ NIM 吉祥物" width="56" height="56" loading="lazy"><div>HCI @ NIM · 柯青教授人机交互课题组<p>南京大学信息管理学院人机交互实验室</p></div></div>
+      <div class="footer-links"><a href="https://www.nju.edu.cn/" target="_blank" rel="noopener">南京大学</a><a href="https://im.nju.edu.cn/" target="_blank" rel="noopener">信息管理学院</a><a href="#archive">推文档案</a><a href="#top" class="mobile-nav">回到顶部</a></div>
+    </div>
+    <p class="footer-note">课题组资料来自微信公众号「HCIatNIM」。校名标识与校园图片来自南京大学、信息管理学院官网。</p>
+    <p class="footer-note">© 2026 HCI @ NIM　更新于 <span id="footUpdated"></span>　追光，成为光</p>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="回到顶部"><svg><use href="#arrow"/></svg></button>
+
+<dialog id="siteSearch" aria-label="站内搜索">
+  <div class="search-row">
+    <svg><use href="#searchIcon"/></svg>
+    <input type="search" id="query" placeholder="搜索论文、课程、作品或成员" aria-label="搜索内容" autofocus>
+    <button aria-label="关闭搜索" data-close="search">×</button>
+  </div>
+  <p id="searchStatus" role="status"></p>
+  <div id="searchResults"></div>
+</dialog>
+
+<div class="modal" id="workModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close="modal"></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close="modal" aria-label="关闭作品详情">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="图片预览">
+  <div class="lightbox-backdrop" data-close="lightbox"></div>
+  <button class="lightbox-close" data-close="lightbox" aria-label="关闭图片预览">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <figure class="lightbox-figure"><img id="lbImg" alt=""><figcaption id="lbCap" aria-live="polite"></figcaption></figure>
+  <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="下一张">›</button>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
